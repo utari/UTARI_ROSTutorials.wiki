@@ -16,8 +16,8 @@ We will start with a bare bones ROS node and build up.
 
 int main(int argc, char **argv)
 {
-	ros::init(argc, argv, "LookatAroundModes_sub");    // connect to roscore
-	ros::NodeHandle n;                                 // node object
+	ros::init(argc, argv, "LookatAroundModes_sub");        // connect to roscore
+	ros::NodeHandle n;                                     // node object
 }
 ```
 This will register another node with roscore with no publishers or subscribers embedded in it.  
@@ -73,9 +73,9 @@ This msg will also have the c++ header associated with it - #include "turtlesim/
 We can now add the commands to make our node connect to the found ROS topics. 
 ```cpp
 #include "ros/ros.h"
-#include "geometry_msgs/Pose2D.h"										// to get desired position command
-#include "turtlesim/Pose.h"												// to read current position
-#include "turtlesim/Velocity.h"											// to send velocity command
+#include "geometry_msgs/Pose2D.h"                          // to get desired position command
+#include "turtlesim/Pose.h"                                // to read current position
+#include "turtlesim/Velocity.h"	                           // to send velocity command
 
 // Function declarations
 void ComPoseCallback(const geometry_msgs::Pose2D::ConstPtr& msg);
@@ -83,8 +83,8 @@ void CurPoseCallback(const turtlesim::Pose::ConstPtr& msg);
 
 int main(int argc, char **argv)
 {
-	ros::init(argc, argv, "LookatAroundModes_sub");						// connect to roscore
-	ros::NodeHandle n;													// node object
+	ros::init(argc, argv, "LookatAroundModes_sub");	       // connect to roscore
+	ros::NodeHandle n;                                     // node object
 	
 	// register sub to get desired position/pose commands
 	ros::Subscriber ComPose_sub = n.subscribe("/turtle1/PositionCommand", 5, ComPoseCallback);
