@@ -16,7 +16,7 @@ We will start with a bare bones ROS node and build up.
 
 int main(int argc, char **argv)
 {
-	ros::init(argc, argv, "LookatAroundModes_sub");        // connect to roscore
+	ros::init(argc, argv, "TurtlesimPositionController_pubsub"); // connect to roscore
 	ros::NodeHandle n;                                     // node object
 }
 ```
@@ -83,7 +83,7 @@ void CurPoseCallback(const turtlesim::Pose::ConstPtr& msg);
 
 int main(int argc, char **argv)
 {
-	ros::init(argc, argv, "LookatAroundModes_sub");	       // connect to roscore
+	ros::init(argc, argv, "TurtlesimPositionController_pubsub"); // connect to roscore
 	ros::NodeHandle n;                                     // node object
 	
 	// register sub to get desired position/pose commands
@@ -95,7 +95,6 @@ int main(int argc, char **argv)
 
 	ros::spin();
 }
-
 
 // call back to send new desired Pose msgs
 void ComPoseCallback(const geometry_msgs::Pose2D::ConstPtr& msg)			
