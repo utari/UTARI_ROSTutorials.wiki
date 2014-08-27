@@ -34,7 +34,7 @@ The node will also utilize standard methods to process data. The current positio
 
 ## Coding the Node
 
-### Fleshing Out  
+###Fleshing Out  
 We will start with a bare bones ROS node and build up.  
 ```cpp
 #include "ros/ros.h"
