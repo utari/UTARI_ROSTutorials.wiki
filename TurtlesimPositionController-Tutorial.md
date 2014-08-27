@@ -1,13 +1,14 @@
 # TurtlesimPositionController Tutorial
 This tutorial will present a couple of topics not illustrated in the ROS beginner tutorials. Unlike those tutorials it will have a usable accomplishment, although maybe more abstract.  
 
-#Table of Contents:
-1. [Intent and Goal](##Intent and Goal)
-2. [Familiarizing Yourself](##Familiarizing Yourself)
-3. [Process](##Process)
-4. [Coding the Node](##Coding the Node)
-5. [Fleshing Out](###Fleshing Out)
+#### Table of Contents:
+1. [Intent and Goal](#IntentandGoal)
+2. [Familiarizing Yourself](#FamiliarizingYourself)
+3. [Process](#Process)
+4. [Coding the Node](#CodingtheNode)
+5. [Fleshing Out](#FleshingOut)
 
+<a name="IntentandGoal"/>
 ## Intent and Goal  
 The intent of the ROS node is to have a high level way of controlling the turtlesim turtle, and to present a process oriented learning experience. The goal is to make a position controller for the turtlesim turtle that given a X/Y coordinate will move the turtle there using very simple control theory.  
 
