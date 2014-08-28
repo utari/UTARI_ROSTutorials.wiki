@@ -2,17 +2,23 @@
 This tutorial will present a couple of topics not illustrated in the ROS beginner tutorials. Unlike those tutorials it will have a usable accomplishment, although maybe more abstract.  
 
 #### Table of Contents:
-1. [Intent and Goal](#IntentandGoal)
-2. [Familiarizing Yourself](#FamiliarizingYourself)
-3. [Process](#Process)
-4. [Coding the Node](#CodingtheNode)
-5. -[Fleshing Out](#FleshingOut)
+1.  [Intent and Goal](#IntentandGoal)
+2.  [Familiarizing Yourself](#FamiliarizingYourself)
+3.  [Process](#Process)
+4.  [Coding the Node](#CodingtheNode)
+5.  -[Fleshing Out](#FleshingOut)
+6.  - [Info Gathering](#InfoGathering)
+7.  - [Adding the Publishers and Subscribers](#AddingthePublishersandSubscribers)
+8.  - [Data Processing](#DataProcessing)
+9.  - [Testing Subscribers and Publishers](#TestingSubscribersandPublishers)
+10. - 
+
 
 <a name="IntentandGoal"/>
 ## Intent and Goal  
 The intent of the ROS node is to have a high level way of controlling the turtlesim turtle, and to present a process oriented learning experience. The goal is to make a position controller for the turtlesim turtle that given a X/Y coordinate will move the turtle there using very simple control theory.  
 
-<a name="IntentandGoal"/>
+<a name="FamiliarizingYourself"/>
 ## Familiarizing Yourself
 First lets look at turtlesim and either familiarize, or refamiliarize yourself. This tutorial  
 http://wiki.ros.org/ROS/Tutorials/UnderstandingTopics  
@@ -30,7 +36,7 @@ Use arrow keys to move the turtle.
 ``` 
 You can now teleop the turtle. 
 
-<a name="IntentandGoal"/>
+<a name="Process"/>
 ## Process  
 The node will utilize standard ROS methods of inter-node communication where it may subscribe to multiple topics for input and publish to multiple topics for output. Managing how to subscribe to multiple topics, take in their info, process data, and output to different topics will be of focus. 
 The node will also utilize standard methods to process data. The current position and desired position of the turtle must be acquired, error calculated, and control signals sent to move the turtle in order to reduce error.  
@@ -52,9 +58,11 @@ int main(int argc, char **argv)
 ```
 This will register another node with roscore with no publishers or subscribers embedded in it.  
 
+<a name="InfoGathering"/>
 ### Info Gathering  
 In order to gather the current location and desired location of the turtle we will make subscribers. We will need to find the topic names and topic types. The easiest way to do this is by ROS command line tools.  
 
+<a name="CurrentLocation"/>
 #### Current Location  
 Here we will utilize the ROS command line tools rostopic and rosmsg. First we will start the turtlesim node so we can see all of the topics and list them.  
 ```bash
@@ -84,6 +92,7 @@ float32 angular_velocity
 ```
 From the type we know his msg will also have the c++ header associated with it -  #include "turtlesim/Pose.h".  
 
+<a name="DesiredLocation"/>
 #### Desired Location  
 This will be a new topic created by ourselves. to simply follow conventions we will use the same beginning of the other topics "/turtle1/", this is sometimes referred to as the namespace.  
 Chosen topic name: "/turtle1/PositionCommand"  
@@ -93,6 +102,7 @@ http://wiki.ros.org/geometry_msgs
 We can see the topic type Pose2D under geometry_msgs. This contains X, Y, and Theta information only. The goal of this controller is simply position and not orientation (Theta) but we can use this type for X and Y. A third or higher order controller could be used to have the turtle approach the point from the correct direction.    
 This msg will also have the c++ header associated with it #include - "geometry_msgs/Pose2D.h".  
 
+<a name="MoveCommand"/>
 #### Move Command
 We will also need to publish some command to move the turtle. From our earlier rostopic list we can see a topic named "/turtle1/command_velocity". We need to find the type again.  
 ```bash
@@ -104,6 +114,7 @@ float32 angular
 ```
 This msg will also have the c++ header associated with it - #include "turtlesim/Velocity.h".  
 
+<a name="AddingthePublishersandSubscribers"/>
 ### Adding the Publishers and Subscribers  
 We can now add the commands to make our node connect to the found ROS topics. These additions are the #includes for the headers, creating the ROS subscribers and publishers, and callbacks for the subscribers. ros::spin will be added for now to check for incoming messages. 
 ```cpp
@@ -146,9 +157,11 @@ void CurPoseCallback(const turtlesim::Pose::ConstPtr& msg)
 }
 ```
 
+<a name="DataProcessing"/>
 ### Data Processing
 There are many places you could place you processing code, in main, or in your callbacks. For simplicity we will use main as our processing area. Assuming we want the controller to run constantly we will place the code in a while loop, change ros::spin to ros::spinOnce, and use ros::Rate to control the loop frequency. 
 
+<a name="GettingData"/>
 ### Getting Data
 We now are receiving our input data but throwing it away with every callback. The simplest way to hold onto that data to be processed through main is a global variable holder. We will make variables of our message data types and copy them in the callback. 
 
@@ -217,6 +230,7 @@ void CurPoseCallback(const turtlesim::Pose::ConstPtr& msg)
 }
 ```
 
+<a name="TestingSubscribersandPublishers"/>
 ### Testing Subscribers and Publishers 
 Now we have enough code to make something happen even if it is not quite has useful as our end goal. Lets simply make the turtle spin when it receives a position command. By making a global varible for command velocity also we can increment it in the position command callback, and publish it in our while loop. 
 ```cpp
