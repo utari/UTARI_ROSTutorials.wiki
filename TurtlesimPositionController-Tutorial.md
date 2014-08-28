@@ -601,7 +601,7 @@ float GetErrorLin(turtlesim::Pose curpose, geometry_msgs::Pose2D despose)
 	return Etx;
 }
 ```
-Now you can publish various coordinates and watch the turtle move there by itself. Note that the turtle moves backwards while turning when you give it a point behind him. This behavior effectively helps him get to the point and is a interesting effect of controlling the linear and angular signals independently.  
+Now you can publish various coordinates and watch the turtle move there by itself. Note that the turtle moves backwards while turning when you give it a point behind it. This behavior effectively helps it get to the point and is a interesting effect of controlling the linear and angular signals independently.  
 This has one minor problem though, many robots do not have sensor systems on their back and are dangerous to move backward. We may want to stop this behavior. This can be done as seen below. 
 ```cpp
 #include "ros/ros.h"
