@@ -6,7 +6,7 @@ This tutorial will present a couple of topics not illustrated in the ROS beginne
 2. [Familiarizing Yourself](#FamiliarizingYourself)
 3. [Process](#Process)
 4. [Coding the Node](#CodingtheNode)
-5. [Fleshing Out](#FleshingOut)
+5. [  Fleshing Out](#FleshingOut)
 
 <a name="IntentandGoal"/>
 ## Intent and Goal  
