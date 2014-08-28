@@ -330,7 +330,7 @@ You should now see the turtle spin by 1 more radian a second every 2 seconds (0.
 
 <a name="CalculatingError"/>
 ### Calculating Error
-In order to have any controls system we must know error. We will need to calculate error for every degree of freedom (DOF) we wish to control. The turtle can rotate and move forward, so we will need to calculate a angular and linear error respectfully. The C function to do this mathematically are shown below. Note: in order to use these functions we will have to include the C math header. 
+In order to have any controls system we must know error. We will need to calculate error for every degree of freedom (DOF) we wish to control. The turtle can rotate and move forward, so we will need to calculate a angular and linear error respectfully. The C functions to do this mathematically are shown below. Note: in order to use these functions we will have to include the C math header. 
 ```cpp
 #include <math.h>
 
