@@ -320,7 +320,7 @@ $ rostopic pub /turtle1/PositionCommand geometry_msgs/Pose2D "x: 0.0
 y: 0.0
 theta: 0.0" -1
 ```
-The turtle should now start spinning at 1 radian a second. If you would like it to slow increase its speed over time you can run this.
+The turtle should now start spinning at 1 radian a second. If you would like it to slowly increase its speed over time you can run this.
 ```bash
 $ rostopic pub /turtle1/PositionCommand geometry_msgs/Pose2D "x: 0.0
 y: 1.0
