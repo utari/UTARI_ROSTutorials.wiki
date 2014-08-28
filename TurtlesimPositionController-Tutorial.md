@@ -6,7 +6,7 @@ This tutorial will present a couple of topics not illustrated in the ROS beginne
 2.  [Familiarizing Yourself](#FamiliarizingYourself)
 3.  [Process](#Process)
 4.  [Coding the Node](#CodingtheNode)
-5.  -[Fleshing Out](#FleshingOut)
+5.  - [Fleshing Out](#FleshingOut)
 6.  - [Info Gathering](#InfoGathering)
 7.  - [Adding the Publishers and Subscribers](#AddingthePublishersandSubscribers)
 8.  - [Data Processing](#DataProcessing)
@@ -324,3 +324,8 @@ $ rostopic pub /turtle1/PositionCommand geometry_msgs/Pose2D "x: 0.0
 y: 1.0
 theta: 0.0" -r 0.5
 ```
+You should now see the turtle spin by 1 more radian a second every 2 seconds (0.5 Hz).
+
+<a name="CalculatingError"/>
+### Calculating Error
+In order to have any controls system we must know error. 
