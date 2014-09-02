@@ -5,14 +5,14 @@ This tutorial will present a couple of topics not illustrated in the ROS beginne
 1.  [Intent and Goal](#IntentandGoal)
 2.  [Familiarizing Yourself](#FamiliarizingYourself)
 3.  [Process](#Process)
-4.  [Coding the Node](#CodingtheNode)
-5.  - [Fleshing Out](#FleshingOut)
-6.  - [Info Gathering](#InfoGathering)
-7.  - [Adding the Publishers and Subscribers](#AddingthePublishersandSubscribers)
-8.  - [Data Processing](#DataProcessing)
-9.  - [Testing Subscribers and Publishers](#TestingSubscribersandPublishers)
-10. - [Calculating Error](#CalculatingError)
-11. - [P Controller](#PController)
+4.  [Making the Package](#MakingthePackage)
+5.  [Coding the Node](#CodingtheNode)
+6.  - [Fleshing Out](#FleshingOut)
+7.  - [Info Gathering](#InfoGathering)
+8.  - [Adding the Publishers and Subscribers](#AddingthePublishersandSubscribers)
+9.  - [Data Processing](#DataProcessing)
+10. - [Testing Subscribers and Publishers](#TestingSubscribersandPublishers)
+11. - [Calculating Error](#CalculatingError)
 12. - [P Controller](#PController)
   
   
@@ -42,6 +42,11 @@ You can now teleop the turtle.
 ## Process  
 The node will utilize standard ROS methods of inter-node communication where it may subscribe to multiple topics for input and publish to multiple topics for output. Managing how to subscribe to multiple topics, take in their info, process data, and output to different topics will be of focus. 
 The node will also utilize standard methods to process data. The current position and desired position of the turtle must be acquired, error calculated, and control signals sent to move the turtle in order to reduce error.  
+
+<a name="MakingthePackage"/>
+## Making the Package
+We will first have to make the package to hold our node. Assuming you make this is your ROS sandbox folder, this can be done as below.
+
 
 <a name="CodingtheNode"/>
 ## Coding the Node
