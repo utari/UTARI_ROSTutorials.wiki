@@ -7,7 +7,7 @@ This tutorial will present a couple of topics not illustrated in the ROS beginne
 3.  [Process](#Process)
 4.  [Making the Package](#MakingthePackage)
 5.  [Coding the Node](#CodingtheNode)
-6.  - [Fleshing Out](#FleshingOut)
+    * [Fleshing Out](#FleshingOut)
 7.  - [Info Gathering](#InfoGathering)
 8.  - [Adding the Publishers and Subscribers](#AddingthePublishersandSubscribers)
 9.  - [Data Processing](#DataProcessing)
