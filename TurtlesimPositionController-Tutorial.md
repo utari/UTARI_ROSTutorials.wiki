@@ -9,11 +9,11 @@ This tutorial will present a couple of topics not illustrated in the ROS beginne
 5.  [Coding the Node](#CodingtheNode)
   * [Fleshing Out](#FleshingOut)
   * [Info Gathering](#InfoGathering)
-    * [Adding the Publishers and Subscribers](#AddingthePublishersandSubscribers)
-    * [Data Processing](#DataProcessing)
-    * [Testing Subscribers and Publishers](#TestingSubscribersandPublishers)
-    * [Calculating Error](#CalculatingError)
-    * [P Controller](#PController)
+  * [Adding the Publishers and Subscribers](#AddingthePublishersandSubscribers)
+  * [Data Processing](#DataProcessing)
+  * [Testing Subscribers and Publishers](#TestingSubscribersandPublishers)
+  * [Calculating Error](#CalculatingError)
+  * [P Controller](#PController)
   
   
 <a name="IntentandGoal"/>
