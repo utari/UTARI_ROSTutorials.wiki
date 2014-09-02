@@ -46,7 +46,10 @@ The node will also utilize standard methods to process data. The current positio
 <a name="MakingthePackage"/>
 ## Making the Package
 We will first have to make the package to hold our node. Assuming you make this is your ROS sandbox folder, this can be done as below.
-
+```bash
+$ roscreate-pkg TurtlesimPositionController_pkg roscpp rospy turtlesim
+```
+The package could also me created with just a name and the dependence added manually to the manifest.xml. 
 
 <a name="CodingtheNode"/>
 ## Coding the Node
@@ -108,6 +111,26 @@ http://wiki.ros.org/std_msgs
 http://wiki.ros.org/geometry_msgs  
 We can see the topic type Pose2D under geometry_msgs. This contains X, Y, and Theta information only. The goal of this controller is simply position and not orientation (Theta) but we can use this type for X and Y. A third or higher order controller could be used to have the turtle approach the point from the correct direction.    
 This msg will also have the c++ header associated with it #include - "geometry_msgs/Pose2D.h".  
+We will have to add geometry_msgs to our package dependency's for ROS to find this header. In the package root open manifest.xml and make sure it looks as follows, where CREATOR will likely be your Ubuntu user name. 
+```xml
+<package>
+  <description brief="TurtlesimPositionController_pkg">
+
+     TurtlesimPositionController_pkg
+
+  </description>
+  <author>CREATOR</author>
+  <license>BSD</license>
+  <review status="unreviewed" notes=""/>
+  <url>http://ros.org/wiki/TurtlesimPositionController_pkg</url>
+  
+  <depend package="turtlesim"/>
+  <depend package="rospy"/>
+  <depend package="roscpp"/>
+  <depend package="geometry_msgs"/>
+</package>
+```
+It has been noted for an unknown reason that the package and node may build correctly if you skip adding geometry_msgs to the manifest. This is not the case for most msgs and headers.
 
 <a name="MoveCommand"/>
 #### Move Command
