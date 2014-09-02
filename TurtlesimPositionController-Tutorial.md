@@ -8,12 +8,12 @@ This tutorial will present a couple of topics not illustrated in the ROS beginne
 4.  [Making the Package](#MakingthePackage)
 5.  [Coding the Node](#CodingtheNode)
     * [Fleshing Out](#FleshingOut)
-7.  - [Info Gathering](#InfoGathering)
-8.  - [Adding the Publishers and Subscribers](#AddingthePublishersandSubscribers)
-9.  - [Data Processing](#DataProcessing)
-10. - [Testing Subscribers and Publishers](#TestingSubscribersandPublishers)
-11. - [Calculating Error](#CalculatingError)
-12. - [P Controller](#PController)
+    * [Info Gathering](#InfoGathering)
+    * [Adding the Publishers and Subscribers](#AddingthePublishersandSubscribers)
+    * [Data Processing](#DataProcessing)
+    * [Testing Subscribers and Publishers](#TestingSubscribersandPublishers)
+    * [Calculating Error](#CalculatingError)
+    * [P Controller](#PController)
   
   
 <a name="IntentandGoal"/>
