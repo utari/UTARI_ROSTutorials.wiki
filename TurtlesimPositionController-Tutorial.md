@@ -49,14 +49,14 @@ We will first have to make the package to hold our node. Assuming you make this 
 ```bash
 $ roscreate-pkg TurtlesimPositionController_pkg roscpp rospy turtlesim
 ```
-The package could also be created with just a name, and the dependence added manually to the manifest.xml. 
+This will create a blank package named "TurtlesimPositionController_pkg" with 3 dependencies. There will be no nodes, source code initially associated with the package. The package could also be created with just a name, and the dependence added manually to the manifest.xml. 
 
 <a name="CodingtheNode"/>
 ## Coding the Node
 
 <a name="FleshingOut"/>
 ###Fleshing Out  
-We will start with a bare bones ROS node and build up.  
+We will start with a bare bones ROS node and build up. Place the following .cpp source code into the src/ folder, and the necessary line in CMakesList.txt to compile. 
 ```cpp
 #include "ros/ros.h"
 
@@ -748,3 +748,5 @@ float GetErrorLin(turtlesim::Pose curpose, geometry_msgs::Pose2D despose)
 	return Etx;
 }
 ```
+
+This will give us a working turtlesim position controller with a few bus. You will notice a rotational error when the turtle needs to go left sometimes and the turtle never quiet makes it into position. Feel free to fork this repo and look into solutions to these probems. 
