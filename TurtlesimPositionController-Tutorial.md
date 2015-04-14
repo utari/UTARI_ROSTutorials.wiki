@@ -45,11 +45,11 @@ The node will also utilize standard methods to process data. The current positio
 
 <a name="MakingthePackage"/>
 ## Making the Package
-We will first have to make the package to hold our node. Assuming you make this is your ROS sandbox folder, this can be done as below.
+We will first have to make the package to hold our node. Assuming you make this your ROS sandbox folder, this can be done as below.
 ```bash
 $ roscreate-pkg TurtlesimPositionController_pkg roscpp rospy turtlesim
 ```
-The package could also me created with just a name and the dependence added manually to the manifest.xml. 
+The package could also be created with just a name, and the dependence added manually to the manifest.xml. 
 
 <a name="CodingtheNode"/>
 ## Coding the Node
@@ -100,7 +100,7 @@ float32 theta
 float32 linear_velocity
 float32 angular_velocity
 ```
-From the type we know his msg will also have the c++ header associated with it -  #include "turtlesim/Pose.h".  
+From the type we know this msg will also have the c++ header associated with it -  #include "turtlesim/Pose.h".  
 
 <a name="DesiredLocation"/>
 #### Desired Location  
@@ -189,7 +189,7 @@ void CurPoseCallback(const turtlesim::Pose::ConstPtr& msg)
 
 <a name="DataProcessing"/>
 ### Data Processing
-There are many places you could place you processing code, in main, or in your callbacks. For simplicity we will use main as our processing area. Assuming we want the controller to run constantly we will place the code in a while loop, change ros::spin to ros::spinOnce, and use ros::Rate to control the loop frequency. 
+There are many places you could place your processing code, in main, or in your callbacks. For simplicity we will use main as our processing area. Assuming we want the controller to run constantly we will place the code in a while loop, change ros::spin to ros::spinOnce, and use ros::Rate to control the loop frequency. 
 
 <a name="GettingData"/>
 ### Getting Data
