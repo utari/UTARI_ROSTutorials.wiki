@@ -749,4 +749,4 @@ float GetErrorLin(turtlesim::Pose curpose, geometry_msgs::Pose2D despose)
 }
 ```
 
-This will give us a working turtlesim position controller with a few bus. You will notice a rotational error when the turtle needs to go left sometimes and the turtle never quiet makes it into position. Feel free to fork this repo and look into solutions to these probems. 
+This will give us a working turtlesim position controller with a few bugs. You will notice a rotational error when the turtle needs to go left sometimes and the turtle never quiet makes it into position. Feel free to fork this repo and look into solutions to these probems. 
