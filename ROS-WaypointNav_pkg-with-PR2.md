@@ -25,11 +25,15 @@ A improved map server is contained in the package and is also required for any m
 
 <a name="StartupwithGazeboandRVIZ"/>
 ## Startup with Gazebo and RVIZ 
-WaypointNav_pkg contains most of the launch files you will need but does not launch Gazebo its self.  
+WaypointNav_pkg contains most of the launch files you will need but does not launch Gazebo its self. The default launch file can be used but it might be desired to use the sky_ball_postdinner_pkg one instead. The difference is the default pr2_gazebo launch file will attempt to run the simulation as fast as possible while the sky ball launch file will attempt to keep simulation time the same as real time.  
 
 ```bash
     roslaunch skyball_post_dinner_pkg pr2_empty_world.launch  
+    [or roslaunch pr2_gazebo pr2_empty_world.launch]
     [new terminal]
     roslaunch WaypointNav_pkg FullStartup.launch  
+    [new terminal]
+    roslaunch WaypointNav_pkg rviz_fuete.launch  
+    [or roslaunch WaypointNav_pkg rviz_groovy.launch]  
 ```
  
