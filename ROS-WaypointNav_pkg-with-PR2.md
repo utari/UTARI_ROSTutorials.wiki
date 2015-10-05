@@ -11,7 +11,7 @@ This tutorial will present using the UTARI WaypointNav_pkg with the PR2 along wi
 ## Intent and Goal  
 
 <a name="OutlineofNodes"/>
-## Outline of Node
+## Outline of Nodes
 WaypointNav_pkg has two main nodes and two startup configuration nodes. 
 The core node of WaypointNav_pkg and the only one necessary for the primary functions on at most a single level environment is **WaypointMove_srv**. This node contains the population of waypoints during run time, receives waypoint commands, can set the robot pose, give status on its state along with other minior functions.  
 A improved map server is contained in the package and is also required for any multi floor navigation.   
