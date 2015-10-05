@@ -1,11 +1,12 @@
 # ROS WaypointNav_pkg with PR2 Tutorial  
-This tutorial will present using the UTARI WaypointNav_pkg with the PR2 along with simply using the PR2 simulator with some UTARI shortcuts and common methods. The WaypointNav_pkg is robot independent and can be used on any ROS robot that uses the ROS navigation stack. Most of the information in this tutorial is presented in a less instructive form in the WaypointNav_pkg readme.md  
+This tutorial will present using the UTARI WaypointNav_pkg with the PR2 along with simply using the PR2 simulator with some UTARI shortcuts and common methods. The WaypointNav_pkg is robot independent and can be used on any ROS robot that uses the ROS navigation stack. Most of the information in this tutorial is presented in a less instructive but more detailed form in the WaypointNav_pkg readme.md  
 
 #### Table of Contents:
-1.  [Intent and Goal](#IntentandGoal)
-2.  [Outline of Nodes](#OutlineofNodes)
-3.  [Outline of Launch Files](#OutlineofLaunchFiles)
-4.  [Startup with Gazebo and RVIZ](#StartupwithGazeboandRVIZ)
+1.  [Intent and Goal](#IntentandGoal)  
+2.  [Outline of Nodes](#OutlineofNodes)  
+3.  [Outline of Launch Files](#OutlineofLaunchFiles)  
+4.  [Startup with Gazebo and RVIZ](#StartupwithGazeboandRVIZ)  
+5.  [Using WaypointNav_pkg with the PR2](#UsingWaypointNav_pkgwiththePR2)  
 
 <a name="IntentandGoal"/>
 ## Intent and Goal  
@@ -40,4 +41,9 @@ WaypointNav_pkg contains most of the launch files you will need but does not lau
     roslaunch WaypointNav_pkg rviz_fuete.launch  
     [or roslaunch WaypointNav_pkg rviz_groovy.launch]  
 ```
- 
+
+With these three commands you will have a simulated PR2 running both the ROS navigation stack and WaypointNav, and a robot visualizer.   
+
+<a name="UsingWaypointNav_pkgwiththePR2"/>
+## Using WaypointNav_pkg with the PR2
+WaypointNav_pkg is meant to be usable on a completely automated system that does not need human command input necessarily. 
