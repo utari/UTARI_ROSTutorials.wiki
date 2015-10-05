@@ -29,10 +29,14 @@ WaypointNav_pkg contains most of the launch files you will need but does not lau
 
 ```bash
     roslaunch skyball_post_dinner_pkg pr2_empty_world.launch  
-    [or roslaunch pr2_gazebo pr2_empty_world.launch]
-    [new terminal]
+    [or roslaunch pr2_gazebo pr2_empty_world.launch]  
+    
+    [new terminal]  
+    
     roslaunch WaypointNav_pkg FullStartup.launch  
-    [new terminal]
+    
+    [new terminal]  
+    
     roslaunch WaypointNav_pkg rviz_fuete.launch  
     [or roslaunch WaypointNav_pkg rviz_groovy.launch]  
 ```
