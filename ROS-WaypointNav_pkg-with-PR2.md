@@ -29,16 +29,16 @@ A improved map server is contained in the package and is also required for any m
 WaypointNav_pkg contains most of the launch files you will need but does not launch Gazebo its self. The default launch file can be used but it might be desired to use the sky_ball_postdinner_pkg one instead. The difference is the default pr2_gazebo launch file will attempt to run the simulation as fast as possible while the sky ball launch file will attempt to keep simulation time the same as real time.  
 
 ```bash
-    roslaunch skyball_post_dinner_pkg pr2_empty_world.launch  
+    $ roslaunch skyball_post_dinner_pkg pr2_empty_world.launch  
     [or roslaunch pr2_gazebo pr2_empty_world.launch]  
     
     [new terminal]  
     
-    roslaunch WaypointNav_pkg FullStartup.launch  
+    $ roslaunch WaypointNav_pkg FullStartup.launch  
     
     [new terminal]  
     
-    roslaunch WaypointNav_pkg rviz_fuete.launch  
+    $ roslaunch WaypointNav_pkg rviz_fuete.launch  
     [or roslaunch WaypointNav_pkg rviz_groovy.launch]  
 ```
 
@@ -46,4 +46,38 @@ With these three commands you will have a simulated PR2 running both the ROS nav
 
 <a name="UsingWaypointNav_pkgwiththePR2"/>
 ## Using WaypointNav_pkg with the PR2
-WaypointNav_pkg is meant to be usable on a completely automated system that does not need human command input necessarily. 
+WaypointNav_pkg is meant to be usable on a completely automated decision making system that does not need human command input necessarily. That does not mean WaypointNav_pkg is completely human independent as it will ask for human assistance in situations such as a closed door, or entering or exiting a elevator.  
+WaypointNav_pkg has a wide variety of input and output. The most common forms will be given here.  
+**Giving simple desired position with terminal via service**
+```bash
+    $ rosservice call /WaypointNav_srv [desired location name] -- [X, Y, and Theta offset]
+    $ rosservice call /WaypointNav_srv LL_Home -- 0.0 -1.0 3.14
+``` 
+**Giving simple desired position with terminal via topic**
+```bash
+    $ rostopic pub /WaypointNav/Waypoint_sub [msg type] [desired location name] -- [X, Y, and Theta offset]
+    $ rostopic pub /WaypointNav/Waypoint_sub WaypointNav_pkg/PoseMsg LL_Home -- 0.0 -1.0 3.14 
+```
+**Canceling a prior given command**
+```bash
+     rostopic pub /WaypointNav/Cancel_sub std_msgs/Bool "data: true" -1
+```
+Where "data: true" denotes that you do in fact want to cancel the command and "-1" indicates that you wish to only publish once.  
+All of these are design to work in cpp or python code for commanding WaypointNav. you can receive state feedback on the **/WaypointNav/Status** topic that will publish the follow information periodically.
+```bash 
+    $ rostopic type /WaypointNav/Status
+    WaypointNav_pkg/StatusMsg  
+
+    $ rosmsg show -r WaypointNav_pkg/StatusMsg
+    # used as a feedback msg
+    # whether the waypoint system is currently in stop mode
+    bool Stopped
+    # whether the waypoint system is currently in working mode
+    bool Working
+    # the name of the current "last known waypoint"
+    string PointName
+    # the natural name of the current "last known waypoint"
+    # this is a more human readable name
+    string NaturalName
+``` 
+Where "rostopic type" is used to get the msg type of the topic, and "rosmsg show -r" is used to show the raw msg file including comments and descriptions.  
