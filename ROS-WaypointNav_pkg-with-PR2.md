@@ -27,5 +27,9 @@ A improved map server is contained in the package and is also required for any m
 ## Startup with Gazebo and RVIZ 
 WaypointNav_pkg contains most of the launch files you will need but does not launch Gazebo its self.  
 
-
+```bash
+    roslaunch skyball_post_dinner_pkg pr2_empty_world.launch  
+    [new terminal]
+    roslaunch WaypointNav_pkg FullStartup.launch  
+```
  
