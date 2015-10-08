@@ -22,8 +22,15 @@ A improved map server is contained in the package and is also required for any m
 
 <a name="OutlineofLaunchFiles"/>
 ## Outline of Launch Files
-
-
+WaypointNav_pkg contains a large amount of launch files that can be put into three categories: Commonly used general start up; uncommonly used nonstandard start up; and only used by other launch files for configuration. This tutorial will only cover the first two type. The third type exists to configure the PR2 slightly differently than default to improve its performance around people such as lowering the acceleration.  
+### General Startup  
+**FullStartup.launch** is the most commonly used launch file in the package. This will launch the ROS navigation stack in a custom configuration (only slightly different than default) and the WaypointNav system. This includes the node WaypointReaderDelayed.py, which only start the robot in the last known position or the LL_Home position.  
+**rviz_fuerte.launch / rviz_groovy.launch** This will launch the robot visualizer with the last saved configuration so that all of your displays ready.   
+### Uncommon Configuration  
+**WaypointNavFullStartup.launch** This will launch the WaypointNav system with WaypointReaderDelayed.py but not the ROS navigation stack for the even it is already running, or you wish to use the default configuration.  
+**pr2_2dNav_WaypointNav.launch** This launches the WaypointNav system and the ROS navigation stack without any waypoint reader node. This will not load the UTARI waypoints into the system or give the robot a initial pose or last known waypoint to start from.   
+**WaypointNav.launch** This launches the WaypointNav system without any waypoint reader node or the ROS navigation stack. This will not load the UTARI waypoints into the system or give the robot a initial pose or last known waypoint to start from.   
+**pr2_2dnav.launch** This will launch the ROS navigation stack in a custom configuration for WaypointNav_pkg.  
 <a name="StartupwithGazeboandRVIZ"/>
 ## Startup with Gazebo and RVIZ 
 WaypointNav_pkg contains most of the launch files you will need but does not launch Gazebo its self. The default launch file can be used but it might be desired to use the sky_ball_postdinner_pkg one instead. The difference is the default pr2_gazebo launch file will attempt to run the simulation as fast as possible while the sky ball launch file will attempt to keep simulation time the same as real time.  
@@ -42,28 +49,30 @@ WaypointNav_pkg contains most of the launch files you will need but does not lau
     [or roslaunch WaypointNav_pkg rviz_groovy.launch]  
 ```
 
-With these three commands you will have a simulated PR2 running both the ROS navigation stack and WaypointNav, and a robot visualizer.   
+With these three commands you will have a simulated PR2 running both the ROS navigation stack and WaypointNav, and a robot visualizer. While using the real robot simply skip launching Gazebo for "robot start", and wait for the calibration to finish before continuing.    
 
 <a name="UsingWaypointNav_pkgwiththePR2"/>
 ## Using WaypointNav_pkg with the PR2
 WaypointNav_pkg is meant to be usable on a completely automated decision making system that does not need human command input necessarily. That does not mean WaypointNav_pkg is completely human independent as it will ask for human assistance in situations such as a closed door, or entering or exiting a elevator.  
 WaypointNav_pkg has a wide variety of input and output. The most common forms will be given here.  
-**Giving simple desired position with terminal via service**
+**Giving a simple desired position with terminal via service**
 ```bash
     $ rosservice call /WaypointNav_srv [desired location name] -- [X, Y, and Theta offset]
     $ rosservice call /WaypointNav_srv LL_Home -- 0.0 -1.0 3.14
 ``` 
-**Giving simple desired position with terminal via topic**
+When the command is complete the service will return whether the navigation was successful. You can also check the status topic shown below.  
+**Giving a simple desired position with terminal via topic**
 ```bash
     $ rostopic pub /WaypointNav/Waypoint_sub [msg type] [desired location name] -- [X, Y, and Theta offset]
     $ rostopic pub /WaypointNav/Waypoint_sub WaypointNav_pkg/PoseMsg LL_Home -- 0.0 -1.0 3.14 
 ```
+You will have to check the status topic shown below to know when the navigation is complete and whether is was successful. 
 **Canceling a prior given command**
 ```bash
      rostopic pub /WaypointNav/Cancel_sub std_msgs/Bool "data: true" -1
 ```
 Where "data: true" denotes that you do in fact want to cancel the command and "-1" indicates that you wish to only publish once.  
-All of these are design to work in cpp or python code for commanding WaypointNav. you can receive state feedback on the **/WaypointNav/Status** topic that will publish the follow information periodically.
+You can receive state feedback on the **/WaypointNav/Status** topic that will publish the follow information periodically.  
 ```bash 
     $ rostopic type /WaypointNav/Status
     WaypointNav_pkg/StatusMsg  
@@ -80,4 +89,5 @@ All of these are design to work in cpp or python code for commanding WaypointNav
     # this is a more human readable name
     string NaturalName
 ``` 
-Where "rostopic type" is used to get the msg type of the topic, and "rosmsg show -r" is used to show the raw msg file including comments and descriptions.  
+Where "rostopic type" is used to get the msg type of the topic, and "rosmsg show -r" is used to show the raw msg file including comments and descriptions.   
+All of these are design to work in cpp or python code for commanding WaypointNav. WaypointNav_pkg has many more commands it accepts that can be found in the package root readme.md  
