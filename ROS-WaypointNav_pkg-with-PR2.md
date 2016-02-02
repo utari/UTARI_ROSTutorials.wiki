@@ -24,10 +24,10 @@ A improved map server is contained in the package and is also required for any m
 ## Outline of Launch Files
 WaypointNav_pkg contains a large amount of launch files that can be put into three categories: Commonly used general start up; uncommonly used nonstandard start up; and only used by other launch files for configuration. This tutorial will only cover the first two type. The third type exists to configure the PR2 slightly differently than default to improve its performance around people such as lowering the acceleration.  
 ### General Startup  
-**FullStartup.launch** is the most commonly used launch file in the package. This will launch the ROS navigation stack in a custom configuration (only slightly different than default) and the WaypointNav system. This includes the node WaypointReaderDelayed.py, which only start the robot in the last known position or the LL_Home position.  
+**FullStartup.launch** is the most commonly used launch file in the package. This will launch the ROS navigation stack in a custom configuration (only slightly different than default) and the WaypointNav system. This includes the node WaypointReaderDelayed.py, which will start the robot in the last known position or the LL_Home position.  
 **rviz_fuerte.launch / rviz_groovy.launch** This will launch the robot visualizer with the last saved configuration so that all of your displays ready.   
 ### Uncommon Configuration  
-**WaypointNavFullStartup.launch** This will launch the WaypointNav system with WaypointReaderDelayed.py but not the ROS navigation stack for the even it is already running, or you wish to use the default configuration.  
+**WaypointNavFullStartup.launch** This will launch the WaypointNav system with WaypointReaderDelayed.py but not the ROS navigation stack for the event it is already running, or you wish to use the default configuration.  
 **pr2_2dNav_WaypointNav.launch** This launches the WaypointNav system and the ROS navigation stack without any waypoint reader node. This will not load the UTARI waypoints into the system or give the robot a initial pose or last known waypoint to start from.   
 **WaypointNav.launch** This launches the WaypointNav system without any waypoint reader node or the ROS navigation stack. This will not load the UTARI waypoints into the system or give the robot a initial pose or last known waypoint to start from.   
 **pr2_2dnav.launch** This will launch the ROS navigation stack in a custom configuration for WaypointNav_pkg.  
