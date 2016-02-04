@@ -1,19 +1,19 @@
-# TurtlesimPositionController Tutorial
+# TurtlesimPositionController Tutorial  
 This tutorial will present a couple of topics not illustrated in the ROS beginner tutorials. Unlike those tutorials it will have a usable accomplishment, although maybe more abstract.  
 
 #### Table of Contents:
-1.  [Intent and Goal](#IntentandGoal)
-2.  [Familiarizing Yourself](#FamiliarizingYourself)
-3.  [Process](#Process)
-4.  [Making the Package](#MakingthePackage)
-5.  [Coding the Node](#CodingtheNode)
-  * [Fleshing Out](#FleshingOut)
-  * [Info Gathering](#InfoGathering)
-  * [Adding the Publishers and Subscribers](#AddingthePublishersandSubscribers)
-  * [Data Processing](#DataProcessing)
-  * [Testing Subscribers and Publishers](#TestingSubscribersandPublishers)
-  * [Calculating Error](#CalculatingError)
-  * [P Controller](#PController)
+1.  [Intent and Goal](#IntentandGoal)  
+2.  [Familiarizing Yourself](#FamiliarizingYourself)  
+3.  [Process](#Process)  
+4.  [Making the Package](#MakingthePackage)  
+5.  [Coding the Node](#CodingtheNode)  
+  * [Fleshing Out](#FleshingOut)  
+  * [Info Gathering](#InfoGathering)  
+  * [Adding the Publishers and Subscribers](#AddingthePublishersandSubscribers)  
+  * [Data Processing](#DataProcessing)  
+  * [Testing Subscribers and Publishers](#TestingSubscribersandPublishers)  
+  * [Calculating Error](#CalculatingError)  
+  * [P Controller](#PController)  
   
   
 <a name="IntentandGoal"/>
