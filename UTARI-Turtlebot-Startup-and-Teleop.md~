@@ -74,7 +74,7 @@ or we can put this information into the .bashrc of the control computer in a if 
 		export ROS_HOSTNAME=[recorded hostname of control computer]
 	fi
 ```  
-Many ROS machines at UTARI may already have a if/elif statement like this and you will need to add a new elif block like this.  
+Many ros machines at UTARI may already have a if/elif statement like this and you will need to add a new elif block like this.  
 ```bash
 	ROSV="FuerteLocal"
 	#ROSV="GroovyLocal"
