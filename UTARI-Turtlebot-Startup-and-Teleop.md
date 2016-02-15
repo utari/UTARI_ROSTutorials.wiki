@@ -51,7 +51,7 @@ On a separate control computer we must now connect to the laptop. Ping the ip ad
 	$ ping [recorded turtlebot ip address]
 	$ ping [recorded turtlebot hostname] 
 ```  
-You should see output containing this information if the connection is available.  
+You should see output containing this information if the connection is available. It is also possible that you are on a network that blocks pings between devices such as client isolation in which you will get blank output.    
 ```bash
 	icmp_req=2 ttl=252 time=3.13 ms
 ```  
@@ -137,11 +137,12 @@ Now in another terminal we will remote into the turtlebot laptop and check these
 	data: True
 	---
 ```  
-If you recieve the above output than two way communication is working.  
+If you receive the above output than two way communication is working.  
 
 <a name="StartingTurtlebotTeleop"/>  
 ## Starting Turtlebot Teleop
-We will need to use two ros launch files. The first will start roscore and all of the basic operations of the robot. The second will connect the joystick.  
+We will need to use two ros launch files. The first will start roscore and all of the basic operations of the robot. The second will connect the joystick.   
+It is also important when you place the laptop into the turtlebot that the usb ports are configured properly. Make sure that the irobot create base usb cable is the first cable plugged into the turtlebot. If not then our first command will fail. If the commands fail you might need to unplug and replug in all of the usb cables.  
 The first command will have to be run while remoted into the turtlebot. The tutorials mention a service that can be used to start this, it is currently not working on the UTARI turtlebot.    
 ```bash
 	$ ssh -X [turtlebot username]@[recorded turtlebot ip address or hostname]
