@@ -8,6 +8,8 @@ Before learning ROS you should be comfortable with Linux Terminal.
 http://www.ee.surrey.ac.uk/Teaching/Unix/
 
 ## List of ROS tutorials  
+### What is ROS
+http://wiki.ros.org/ROS/Introduction
 ### Main Tutorials  
 http://wiki.ros.org/ROS/Tutorials
 ### A Gentle Introduction to ROS  
