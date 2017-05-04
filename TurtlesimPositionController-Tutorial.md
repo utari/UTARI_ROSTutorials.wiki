@@ -1,7 +1,7 @@
 # TurtlesimPositionController Tutorial  
 This tutorial will present a couple of topics not illustrated in the ROS beginner tutorials. Unlike those tutorials it will have a usable accomplishment, although maybe more abstract.  
 
-#### Table of Contents:
+### Table of Contents:
 1.  [Intent and Goal](#IntentandGoal)  
 2.  [Familiarizing Yourself](#FamiliarizingYourself)  
 3.  [Process](#Process)  
