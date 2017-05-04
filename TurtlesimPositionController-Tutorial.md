@@ -18,7 +18,7 @@ This tutorial will present a couple of topics not illustrated in the ROS beginne
   
 <a name="IntentandGoal"/>
 
-### Intent and Goal  
+## Intent and Goal  
 The intent of the ROS node is to have a high level way of controlling the turtlesim turtle, and to present a process oriented learning experience. The goal is to make a position controller for the turtlesim turtle that given a X/Y coordinate will move the turtle there using very simple control theory.  
 
 <a name="FamiliarizingYourself"/>
@@ -41,11 +41,13 @@ Use arrow keys to move the turtle.
 You can now teleop the turtle. 
 
 <a name="Process"/>
+
 ## Process  
 The node will utilize standard ROS methods of inter-node communication where it may subscribe to multiple topics for input and publish to multiple topics for output. Managing how to subscribe to multiple topics, take in their info, process data, and output to different topics will be of focus. 
 The node will also utilize standard methods to process data. The current position and desired position of the turtle must be acquired, error calculated, and control signals sent to move the turtle in order to reduce error.  
 
 <a name="MakingthePackage"/>
+
 ## Making the Package
 We will first have to make the package to hold our node. Assuming you make this your ROS sandbox folder, this can be done as below.
 ```bash
@@ -54,9 +56,11 @@ $ roscreate-pkg TurtlesimPositionController_pkg roscpp rospy turtlesim
 This will create a blank package named "TurtlesimPositionController_pkg" with 3 dependencies. There will be no nodes, source code initially associated with the package. The package could also be created with just a name, and the dependence added manually to the manifest.xml. 
 
 <a name="CodingtheNode"/>
+
 ## Coding the Node
 
 <a name="FleshingOut"/>
+
 ###Fleshing Out  
 We will start with a bare bones ROS node and build up. Place the following .cpp source code into the src/ folder, and the necessary line in CMakesList.txt to compile. 
 ```cpp
@@ -71,10 +75,12 @@ int main(int argc, char **argv)
 This will register another node with roscore with no publishers or subscribers embedded in it.  
 
 <a name="InfoGathering"/>
+
 ### Info Gathering  
 In order to gather the current location and desired location of the turtle we will make subscribers. We will need to find the topic names and topic types. The easiest way to do this is by ROS command line tools.  
 
 <a name="CurrentLocation"/>
+
 #### Current Location  
 Here we will utilize the ROS command line tools rostopic and rosmsg. First we will start the turtlesim node so we can see all of the topics and list them.  
 ```bash
@@ -105,6 +111,7 @@ float32 angular_velocity
 From the type we know this msg will also have the c++ header associated with it -  #include "turtlesim/Pose.h".  
 
 <a name="DesiredLocation"/>
+
 #### Desired Location  
 This will be a new topic created by ourselves. to simply follow conventions we will use the same beginning of the other topics "/turtle1/", this is sometimes referred to as the namespace.  
 Chosen topic name: "/turtle1/PositionCommand"  
@@ -135,6 +142,7 @@ We will have to add geometry_msgs to our package dependency's for ROS to find th
 It has been noted for an unknown reason that the package and node may build correctly if you skip adding geometry_msgs to the manifest. This is not the case for most msgs and headers.
 
 <a name="MoveCommand"/>
+
 #### Move Command
 We will also need to publish some command to move the turtle. From our earlier rostopic list we can see a topic named "/turtle1/command_velocity". We need to find the type again.  
 ```bash
@@ -147,6 +155,7 @@ float32 angular
 This msg will also have the c++ header associated with it - #include "turtlesim/Velocity.h".  
 
 <a name="AddingthePublishersandSubscribers"/>
+
 ### Adding the Publishers and Subscribers  
 We can now add the commands to make our node connect to the found ROS topics. These additions are the #includes for the headers, creating the ROS subscribers and publishers, and callbacks for the subscribers. ros::spin will be added for now to check for incoming messages. 
 ```cpp
@@ -190,10 +199,12 @@ void CurPoseCallback(const turtlesim::Pose::ConstPtr& msg)
 ```
 
 <a name="DataProcessing"/>
+
 ### Data Processing
 There are many places you could place your processing code, in main, or in your callbacks. For simplicity we will use main as our processing area. Assuming we want the controller to run constantly we will place the code in a while loop, change ros::spin to ros::spinOnce, and use ros::Rate to control the loop frequency. 
 
 <a name="GettingData"/>
+
 ### Getting Data
 We now are receiving our input data but throwing it away with every callback. The simplest way to hold onto that data to be processed through main is a global variable holder. We will make variables of our message data types and copy them in the callback. 
 
@@ -263,6 +274,7 @@ void CurPoseCallback(const turtlesim::Pose::ConstPtr& msg)
 ```
 
 <a name="TestingSubscribersandPublishers"/>
+
 ### Testing Subscribers and Publishers 
 Now we have enough code to make something happen even if it is not quite has useful as our end goal. Lets simply make the turtle spin when it receives a position command. By making a global varible for command velocity also we can increment it in the position command callback, and publish it in our while loop. 
 ```cpp
@@ -359,6 +371,7 @@ theta: 0.0" -r 0.5
 You should now see the turtle spin by 1 more radian a second every 2 seconds (0.5 Hz).
 
 <a name="CalculatingError"/>
+
 ### Calculating Error
 In order to have any controls system we must know error. We will need to calculate error for every degree of freedom (DOF) we wish to control. The turtle can rotate and move forward, so we will need to calculate a angular and linear error respectfully. The C functions to do this mathematically are shown below. Note: in order to use these functions we will have to include the C math header. 
 ```cpp
@@ -521,6 +534,7 @@ Use arrow keys to move the turtle.
 Now move the turtle around while watching the errors change. Note that the goal point X: 0, Y: 0 is the bottom left corner of the turtlesim area. Notice how the angular error is reduced when you face this point and the linear is reduced as you move towards it. 
 
 <a name="PController"/>
+
 ### P Controller
 Now we will implement a simple p controller to move our turtle. To get a control velocity (angular or linear) we multiply by a Proportional (P) gain. There is a lot of theory that can go into picking the best gain that will not be covered in this tutorial. We will simply use a common simulation gain of 0.5, but as we want the turtle to face the destination faster than move towards it, we will lower the linear gain some.
 ```cpp
@@ -630,6 +644,7 @@ float GetErrorLin(turtlesim::Pose curpose, geometry_msgs::Pose2D despose)
 	
 	return Etx;
 }
+
 ```
 Now you can publish various coordinates and watch the turtle move there by itself. Note that the turtle moves backwards while turning when you give it a point behind it. This behavior effectively helps it get to the point and is a interesting effect of controlling the linear and angular signals independently.  
 This has one minor problem though, many robots do not have sensor systems on their back and are dangerous to move backward. We may want to stop this behavior. This can be done as seen below. 
