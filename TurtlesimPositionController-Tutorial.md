@@ -17,7 +17,7 @@ This tutorial will present a couple of topics not illustrated in the ROS beginne
   
   
 <a name="IntentandGoal"/>
-## Intent and Goal  
+#### Intent and Goal  
 The intent of the ROS node is to have a high level way of controlling the turtlesim turtle, and to present a process oriented learning experience. The goal is to make a position controller for the turtlesim turtle that given a X/Y coordinate will move the turtle there using very simple control theory.  
 
 <a name="FamiliarizingYourself"/>
