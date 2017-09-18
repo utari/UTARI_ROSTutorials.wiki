@@ -13,7 +13,8 @@ This tutorial will present using the UTARI WaypointNav_pkg with the PR2 along wi
 ## 2: Outline of Nodes <a name="OutlineofNodes"></a>
 
 WaypointNav_pkg has two main nodes and two startup configuration nodes. 
-The core node of WaypointNav_pkg and the only one necessary for the primary functions on at most a single level  environment is **WaypointMove_srv**. This node contains the population of waypoints during run time, receives waypoint  commands, can set the robot pose, give status on its state along with other minior functions.   
+The core node of WaypointNav_pkg and the only one necessary for the primary functions on at most a single level  environment is   
+**WaypointMove_srv**. This node contains the population of waypoints during run time, receives waypoint  commands, can set the robot pose, give status on its state along with other minior functions.   
 A improved map server is contained in the package and is also required for any multi floor navigation.   
 **MapChanger_srv** listens on the service /MapChanger_srv for a string of a map name, when received it will check the  package maps folder for the map and load it if it exists. When a new map name is received it will stop hosting the old map and replace it with the new desired map if it exists. This allows a completely automated map switching process unlike the ROS map_server.  
 **WaypointReader.py** will read the param /Waypoints_par from the ROS paramserver, and push the waypoint data to WaypointMove_srv. If the WaypointNav system already has waypoints populated they will be merged. New waypoints will be created along side old ones, and old ones will be updated. This node is mostly used to update the waypoints as the next more extensive node is more often used for startup configuration.   
@@ -51,7 +52,7 @@ WaypointNav_pkg contains most of the launch files you will need but does not lau
 
 With these three commands you will have a simulated PR2 running both the ROS navigation stack and WaypointNav, and a robot visualizer. While using the real robot simply skip launching Gazebo for "robot start", and wait for the calibration to finish before continuing.    
 
-## Using WaypointNav_pkg with the PR2 <a name="UsingWaypointNav_pkgwiththePR2"></a>
+## 5: Using WaypointNav_pkg with the PR2 <a name="UsingWaypointNav_pkgwiththePR2"></a>
  
 WaypointNav_pkg is meant to be usable on a completely automated decision making system that does not need human command input necessarily. That does not mean WaypointNav_pkg is completely human independent as it will ask for human assistance in situations such as a closed door, or entering or exiting a elevator.  
 WaypointNav_pkg has a wide variety of input and output. The most common forms will be given here.  
