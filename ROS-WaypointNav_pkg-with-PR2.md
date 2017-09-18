@@ -10,8 +10,8 @@ This tutorial will present using the UTARI WaypointNav_pkg with the PR2 along wi
 
 ## 1: Intent and Goal <a name="IntentandGoal"></a>  
   
-<a name="OutlineofNodes"/>
-## Outline of Nodes
+## 2: Outline of Nodes <a name="OutlineofNodes"></a>
+
 WaypointNav_pkg has two main nodes and two startup configuration nodes. 
 The core node of WaypointNav_pkg and the only one necessary for the primary functions on at most a single level  environment is **WaypointMove_srv**. This node contains the population of waypoints during run time, receives waypoint  commands, can set the robot pose, give status on its state along with other minior functions.   
 A improved map server is contained in the package and is also required for any multi floor navigation.   
@@ -19,8 +19,8 @@ A improved map server is contained in the package and is also required for any m
 **WaypointReader.py** will read the param /Waypoints_par from the ROS paramserver, and push the waypoint data to WaypointMove_srv. If the WaypointNav system already has waypoints populated they will be merged. New waypoints will be created along side old ones, and old ones will be updated. This node is mostly used to update the waypoints as the next more extensive node is more often used for startup configuration.   
 **WaypointReaderDelayed.py** Same as above but it will wait until the param /Waypoints_par exists. if the param "/WaypointNav/LastKnownWaypoint" exists the node will publish the map name of that point to MapChanger, set the waypoint as the Last known waypoint, and the pose estimation of the waypoint to WaypointNav. If the param does not exist it will use "LL_Home".   
 
-<a name="OutlineofLaunchFiles"/>
-## Outline of Launch Files  
+## 3: Outline of Launch Files <a name="OutlineofLaunchFiles"></a>  
+ 
 WaypointNav_pkg contains a large amount of launch files that can be put into three categories: Commonly used general start up; uncommonly used nonstandard start up; and only used by other launch files for configuration. This tutorial will only cover the first two type. The third type exists to configure the PR2 slightly differently than default to improve its performance around people such as lowering the acceleration.   
 ### General Startup   
 **FullStartup.launch** is the most commonly used launch file in the package. This will launch the ROS navigation stack in a custom configuration (only slightly different than default) and the WaypointNav system. This includes the node WaypointReaderDelayed.py, which will start the robot in the last known position or the LL_Home position.   
@@ -30,8 +30,9 @@ WaypointNav_pkg contains a large amount of launch files that can be put into thr
 **pr2_2dNav_WaypointNav.launch** This launches the WaypointNav system and the ROS navigation stack without any waypoint reader node. This will not load the UTARI waypoints into the system or give the robot a initial pose or last known waypoint to start from.    
 **WaypointNav.launch** This launches the WaypointNav system without any waypoint reader node or the ROS navigation stack. This will not load the UTARI waypoints into the system or give the robot a initial pose or last known waypoint to start from.   
 **pr2_2dnav.launch** This will launch the ROS navigation stack in a custom configuration for WaypointNav_pkg.  
-<a name="StartupwithGazeboandRVIZ"/>
-## Startup with Gazebo and RVIZ  
+
+## 4: Startup with Gazebo and RVIZ <a name="StartupwithGazeboandRVIZ"></a>  
+
 WaypointNav_pkg contains most of the launch files you will need but does not launch Gazebo its self. The default launch file can be used but it might be desired to use the sky_ball_postdinner_pkg one instead. The difference is the default pr2_gazebo launch file will attempt to run the simulation as fast as possible while the sky ball launch file will attempt to keep simulation time the same as real time.   
 
 ```bash
@@ -50,8 +51,8 @@ WaypointNav_pkg contains most of the launch files you will need but does not lau
 
 With these three commands you will have a simulated PR2 running both the ROS navigation stack and WaypointNav, and a robot visualizer. While using the real robot simply skip launching Gazebo for "robot start", and wait for the calibration to finish before continuing.    
 
-<a name="UsingWaypointNav_pkgwiththePR2"/>
-## Using WaypointNav_pkg with the PR2   
+## Using WaypointNav_pkg with the PR2 <a name="UsingWaypointNav_pkgwiththePR2"></a>
+ 
 WaypointNav_pkg is meant to be usable on a completely automated decision making system that does not need human command input necessarily. That does not mean WaypointNav_pkg is completely human independent as it will ask for human assistance in situations such as a closed door, or entering or exiting a elevator.  
 WaypointNav_pkg has a wide variety of input and output. The most common forms will be given here.  
 **Giving a simple desired position with terminal via service**  
