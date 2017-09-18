@@ -8,9 +8,8 @@ This tutorial will present using the UTARI WaypointNav_pkg with the PR2 along wi
 4.  [Startup with Gazebo and RVIZ](#StartupwithGazeboandRVIZ)  
 5.  [Using WaypointNav_pkg with the PR2](#UsingWaypointNav_pkgwiththePR2)  
 
-<a name="IntentandGoal"/>
-## Intent and Goal  
-
+## 1: Intent and Goal <a name="IntentandGoal"></a>  
+  
 <a name="OutlineofNodes"/>
 ## Outline of Nodes
 WaypointNav_pkg has two main nodes and two startup configuration nodes. 
