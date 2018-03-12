@@ -1,4 +1,7 @@
-# Using Rosbuild and Catkin Together
+# Using Rosbuild and Catkin Together  
+The ROS wiki now has instructions for this here   
+http://wiki.ros.org/catkin/Tutorials/using_rosbuild_with_catkin  
+Because of this the below tutorial will not likely be finished.    
 
 #### Table of Contents:
 1.  [Intent and Goal](#IntentandGoal)  
@@ -7,11 +10,13 @@
 4.  [Startup with Gazebo and RVIZ](#StartupwithGazeboandRVIZ)  
 5.  [Using WaypointNav_pkg with the PR2](#UsingWaypointNav_pkgwiththePR2)  
 
-<a name="IntentandGoal"/>
-## Intent and Goal  
-
-<a name="StartingPoint"/>
-## Starting Point
+<a name="IntentandGoal"/>    
+## Intent and Goal    
+  
+The  
+<a name="StartingPoint"/>  
+## Starting Point  
+  
 We are going to start with the first ros tutorial Installing and Configuring Your ROS Environment. Building off and expanding on the instructions.   
 http://wiki.ros.org/ROS/Tutorials/InstallingandConfiguringROSEnvironment  
 First make sure you do not have any ros workspace source in your terminal. This includes in your ~/.bashrc file. The command roscd should have this output.  
