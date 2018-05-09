@@ -26,6 +26,10 @@ If you are unfamilar with the UTARI turtlebot you should remove the turtlebot la
 
 A very simple way to get the ip address is the following command.  
 ```bash
+	$ hostname -I
+```
+or  
+```bash
 	$ ip route get 8.8.8.8 | awk '{print $NF; exit}'
 ```  
 If that does not work, ifconfig can be used as such.  
