@@ -3,10 +3,14 @@
 This is a list of resources, feel free to add additional ones at any time, or to use the "issues feature" of this repository to request new items be added to this list.    
 Before learning ROS you should be comfortable with Linux Terminal.  
 
-## List of Linux Tutorials  
+## List of Linux Tutorials    
+  
 ### UNIX Tutorial for Beginners  
-http://www.ee.surrey.ac.uk/Teaching/Unix/
-
+http://www.ee.surrey.ac.uk/Teaching/Unix/  
+  
+### Using apt-get Commands In Linux  
+https://itsfoss.com/apt-get-linux-guide/  
+    
 ## List of ROS tutorials  
 ### What is ROS
 http://wiki.ros.org/ROS/Introduction
