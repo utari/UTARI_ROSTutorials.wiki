@@ -5,7 +5,8 @@ http://wiki.ros.org/ROS/Tutorials
 
 ## List of current tutorials  
 * [Other Learning Resources](https://github.com/utari/UTARI_ROSTutorials/wiki/Other-Learning-Resources)
-* [TurtlesimPositionController Tutorial](https://github.com/utari/UTARI_ROSTutorials/wiki/TurtlesimPositionController-Tutorial)
+* [TurtlesimPositionController Tutorial (Rosbuild / Fuerte)](https://github.com/utari/UTARI_ROSTutorials/wiki/TurtlesimPositionController-Tutorial)
+* [TurtlesimPositionController Tutorial (Catkin / Melodic)](https://github.com/utari/UTARI_ROSTutorials/wiki/TurtlesimPositionController-Tutorial-(Catkin-----Melodic))
 * [ROS WaypointNav_pkg with PR2](https://github.com/utari/UTARI_ROSTutorials/wiki/ROS-WaypointNav_pkg-with-PR2)
 * [UTARI Turtlebot Startup and Teleop](https://github.com/utari/UTARI_ROSTutorials/wiki/UTARI-Turtlebot-Startup-and-Teleop)
 
