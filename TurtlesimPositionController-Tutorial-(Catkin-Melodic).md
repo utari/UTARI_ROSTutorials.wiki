@@ -34,9 +34,15 @@ $ rosrun turtlesim turtlesim_node
 [ INFO] [1408999709.995113495]: Starting turtlesim with node name /turtlesim
 [ INFO] [1408999710.001207788]: Spawning turtle [turtle1] at x=[5.544445], y=[5.544445], theta=[0.000000]
 [new terminal]
-$ rosrun turtlesim turtle_teleop_key Reading from keyboard
+$ roslaunch turtlebot3_teleop turtlebot3_teleop_key.launch
+... 
+Control Your TurtleBot3
 ---------------------------
-Use arrow keys to move the turtle.
+Moving around:
+        w
+   a    s    d
+        x
+
 ``` 
 You can now teleop the turtle. 
 
