@@ -33,16 +33,12 @@ $ roscore
 $ rosrun turtlesim turtlesim_node 
 [ INFO] [1408999709.995113495]: Starting turtlesim with node name /turtlesim
 [ INFO] [1408999710.001207788]: Spawning turtle [turtle1] at x=[5.544445], y=[5.544445], theta=[0.000000]
-[new terminal]
-$ roslaunch turtlebot3_teleop turtlebot3_teleop_key.launch
-... 
-Control Your TurtleBot3
----------------------------
-Moving around:
-        w
-   a    s    d
-        x
-
+[new terminal]  
+$ rosrun turtlesim turtle_teleop_key  
+Reading from keyboard  
+---------------------------  
+Use arrow keys to move the turtle. 'q' to quit.  
+  
 ``` 
 You can now teleop the turtle. 
 
@@ -57,9 +53,9 @@ The node will also utilize standard methods to process data. The current positio
 ## Making the Package
 We will first have to make the package to hold our node. Assuming you make this your ROS sandbox folder, this can be done as below.
 ```bash
-$ roscreate-pkg TurtlesimPositionController_pkg roscpp rospy turtlesim
+$ catkin_create_pkg TurtlesimPositionController_pkg roscpp rospy turtlesim
 ```
-This will create a blank package named "TurtlesimPositionController_pkg" with 3 dependencies. There will be no nodes, source code initially associated with the package. The package could also be created with just a name, and the dependence added manually to the manifest.xml. 
+This will create a blank package named "TurtlesimPositionController_pkg" with 3 dependencies. There will be no nodes, source code initially associated with the package. The package could also be created with just a name, and the dependence added manually to the package.xml and CMakesList.txt. 
 
 <a name="CodingtheNode"/>
 
@@ -67,7 +63,7 @@ This will create a blank package named "TurtlesimPositionController_pkg" with 3 
 
 <a name="FleshingOut"/>
 
-###Fleshing Out  
+### Fleshing Out  
 We will start with a bare bones ROS node and build up. Place the following .cpp source code into the src/ folder, and the necessary line in CMakesList.txt to compile. 
 ```cpp
 #include "ros/ros.h"
@@ -75,8 +71,17 @@ We will start with a bare bones ROS node and build up. Place the following .cpp 
 int main(int argc, char **argv)
 {
 	ros::init(argc, argv, "TurtlesimPositionController_pubsub"); // connect to roscore
-	ros::NodeHandle n;                                     // node object
+	ros::NodeHandle n;                                           // node object
 }
+```  
+  
+CMakesList.txt  
+```
+ add_executable(PositionController_pubsub src/PositionController_pubsub.cpp)
+
+ target_link_libraries(PositionController_pubsub
+   ${catkin_LIBRARIES}
+ )
 ```
 This will register another node with roscore with no publishers or subscribers embedded in it.  
 
@@ -126,26 +131,13 @@ http://wiki.ros.org/std_msgs
 http://wiki.ros.org/geometry_msgs  
 We can see the topic type Pose2D under geometry_msgs. This contains X, Y, and Theta information only. The goal of this controller is simply position and not orientation (Theta) but we can use this type for X and Y. A third or higher order controller could be used to have the turtle approach the point from the correct direction.    
 This msg will also have the c++ header associated with it #include - "geometry_msgs/Pose2D.h".  
-We will have to add geometry_msgs to our package dependency's for ROS to find this header. In the package root open package.xml and make sure it looks as follows, where CREATOR will likely be your Ubuntu user name. 
+We will have to add geometry_msgs to our package dependency's for ROS to find this header. In the package root open package.xml and add the following lines. They can be added toward the end but before <export>. 
 ```xml
-<package>
-  <description brief="TurtlesimPositionController_pkg">
-
-     TurtlesimPositionController_pkg
-
-  </description>
-  <author>CREATOR</author>
-  <license>BSD</license>
-  <review status="unreviewed" notes=""/>
-  <url>http://ros.org/wiki/TurtlesimPositionController_pkg</url>
-  
-  <depend package="turtlesim"/>
-  <depend package="rospy"/>
-  <depend package="roscpp"/>
-  <depend package="geometry_msgs"/>
+  <build_depend>geometry_msgs</build_depend>
+  <build_export_depend>geometry_msgs</build_export_depend>
+  <exec_depend>geometry_msgs</exec_depend>
 </package>
 ```
-It has been noted for an unknown reason that the package and node may build correctly if you skip adding geometry_msgs to the manifest. This is not the case for most msgs and headers.
 
 <a name="MoveCommand"/>
 
@@ -183,7 +175,7 @@ void CurPoseCallback(const turtlesim::Pose::ConstPtr& msg);
 int main(int argc, char **argv)
 {
 	ros::init(argc, argv, "TurtlesimPositionController_pubsub"); // connect to roscore
-	ros::NodeHandle n;                                     // node object
+	ros::NodeHandle n;                                           // node object
 	
 	// register sub to get desired position/pose commands
 	ros::Subscriber ComPose_sub = n.subscribe("/turtle1/PositionCommand", 5, ComPoseCallback);
@@ -231,14 +223,14 @@ void ComPoseCallback(const geometry_msgs::Pose2D::ConstPtr& msg);
 void CurPoseCallback(const turtlesim::Pose::ConstPtr& msg);
 
 // Global variables
-bool STOP = true;														// to hold stop flag, wait till first command given
-turtlesim::Pose CurPose;												// to hold current pose
-geometry_msgs::Pose2D DesPose;											// variable to hold desired pose
+bool STOP = true;								// to hold stop flag, wait till first command given
+turtlesim::Pose CurPose;							// to hold current pose
+geometry_msgs::Pose2D DesPose;							// variable to hold desired pose
 
 int main(int argc, char **argv)
 {
 	ros::init(argc, argv, "TurtlesimPositionController_pubsub");		// connect to roscore
-	ros::NodeHandle n;													// node object
+	ros::NodeHandle n;							// node object
 	
 	// register sub to get desired position/pose commands
 	ros::Subscriber ComPose_sub = n.subscribe("/turtle1/PositionCommand", 5, ComPoseCallback);
@@ -247,13 +239,13 @@ int main(int argc, char **argv)
 	// register pub to send twist velocity (cmd_vel)
 	ros::Publisher Twist_pub = n.advertise<geometry_msgs::Twist>("/turtle1/cmd_vel", 100);
 	
-	ros::Rate loop_rate(10);											// freq to run loops in (10 Hz)
+	ros::Rate loop_rate(10);						// freq to run loops in (10 Hz)
 	
-	ROS_INFO("Ready to send position commands");						// let user know we are ready and good
-	while (ros::ok() && n.ok() )										// while ros and the node are ok
+	ROS_INFO("Ready to send position commands");				// let user know we are ready and good
+	while (ros::ok() && n.ok() )						// while ros and the node are ok
 	{
 		ros::spinOnce();
-		if (STOP == false)												// and no stop command
+		if (STOP == false)						// and no stop command
 		{
 			printf("Processing...\n");
 		}
@@ -261,7 +253,7 @@ int main(int argc, char **argv)
 		{
 			printf("Waiting...\n");
 		}
-		loop_rate.sleep();												// sleep to maintain loop rate
+		loop_rate.sleep();						// sleep to maintain loop rate
 	}
 }
 
@@ -269,8 +261,8 @@ int main(int argc, char **argv)
 // call back to send new desired Pose msgs
 void ComPoseCallback(const geometry_msgs::Pose2D::ConstPtr& msg)			
 {
-	STOP = false;														// start loop
-	DesPose.x = msg->x;													// copy msg to varible to use elsewhere
+	STOP = false;								// start loop
+	DesPose.x = msg->x;							// copy msg to varible to use elsewhere
 	DesPose.y = msg->y;
 	return;
 }
@@ -280,7 +272,7 @@ void CurPoseCallback(const turtlesim::Pose::ConstPtr& msg)
 {
 	CurPose.x = msg->x;
 	CurPose.y = msg->y;
-	CurPose.theta = msg->theta;											// copy msg to varible to use elsewhere
+	CurPose.theta = msg->theta;						// copy msg to varible to use elsewhere
 	return;
 }
 ```
@@ -288,27 +280,27 @@ void CurPoseCallback(const turtlesim::Pose::ConstPtr& msg)
 <a name="TestingSubscribersandPublishers"/>
 
 ### Testing Subscribers and Publishers 
-Now we have enough code to make something happen even if it is not quite has useful as our end goal. Lets simply make the turtle spin when it receives a position command. By making a global varible for command velocity also we can increment it in the position command callback, and publish it in our while loop. 
+Now we have enough code to make something happen even if it is not quite has useful as our end goal. Lets simply make the turtle spin when it receives a position command. By making a global variable for command velocity, we can increment it in the position command callback, and publish it in our while loop. 
 ```cpp
 #include "ros/ros.h"
-#include "geometry_msgs/Pose2D.h"										// to get desired position command
-#include "turtlesim/Pose.h"												// to read current position
-#include "geometry_msgs/Twist.h"										// to send velocity command
+#include "geometry_msgs/Pose2D.h"						// to get desired position command
+#include "turtlesim/Pose.h"							// to read current position
+#include "geometry_msgs/Twist.h"						// to send velocity command
 
 // Function declarations
 void ComPoseCallback(const geometry_msgs::Pose2D::ConstPtr& msg);
 void CurPoseCallback(const turtlesim::Pose::ConstPtr& msg);
 
 // Global variables
-bool STOP = true;														// to hold stop flag, wait till first command given
+bool STOP = true;								// to hold stop flag, wait till first command given
 geometry_msgs::Twist CmdVel;
-turtlesim::Pose CurPose;												// to hold current pose
-geometry_msgs::Pose2D DesPose;											// variable to hold desired pose
+turtlesim::Pose CurPose;							// to hold current pose
+geometry_msgs::Pose2D DesPose;							// variable to hold desired pose
 
 int main(int argc, char **argv)
 {
 	ros::init(argc, argv, "TurtlesimPositionController_pubsub");		// connect to roscore
-	ros::NodeHandle n;													// node object
+	ros::NodeHandle n;							// node object
 	
 	// register sub to get desired position/pose commands
 	ros::Subscriber ComPose_sub = n.subscribe("/turtle1/PositionCommand", 5, ComPoseCallback);
@@ -317,13 +309,13 @@ int main(int argc, char **argv)
 	// register pub to send twist velocity (cmd_vel)
 	ros::Publisher Twist_pub = n.advertise<geometry_msgs::Twist>("/turtle1/cmd_vel", 100);
 	
-	ros::Rate loop_rate(10);											// freq to run loops in (10 Hz)
+	ros::Rate loop_rate(10);						// freq to run loops in (10 Hz)
 	
-	ROS_INFO("Ready to send position commands");						// let user know we are ready and good
-	while (ros::ok() && n.ok() )										// while ros and the node are ok
+	ROS_INFO("Ready to send position commands");				// let user know we are ready and good
+	while (ros::ok() && n.ok() )						// while ros and the node are ok
 	{
 		ros::spinOnce();
-		if (STOP == false)												// and no stop command
+		if (STOP == false)						// and no stop command
 		{
 			printf("Processing...\n");
 			Twist_pub.publish(CmdVel);
@@ -332,7 +324,7 @@ int main(int argc, char **argv)
 		{
 			printf("Waiting...\n");
 		}
-		loop_rate.sleep();												// sleep to maintain loop rate
+		loop_rate.sleep();						// sleep to maintain loop rate
 	}
 }
 
@@ -340,8 +332,8 @@ int main(int argc, char **argv)
 // call back to send new desired Pose msgs
 void ComPoseCallback(const geometry_msgs::Pose2D::ConstPtr& msg)			
 {
-	STOP = false;														// start loop
-	DesPose.x = msg->x;													// copy msg to varible to use elsewhere
+	STOP = false;								// start loop
+	DesPose.x = msg->x;							// copy msg to varible to use elsewhere
 	DesPose.y = msg->y;
 	CmdVel.angular.z += 1;
 	return;
@@ -352,11 +344,11 @@ void CurPoseCallback(const turtlesim::Pose::ConstPtr& msg)
 {
 	CurPose.x = msg->x;
 	CurPose.y = msg->y;
-	CurPose.theta = msg->theta;											// copy msg to varible to use elsewhere
+	CurPose.theta = msg->theta;						// copy msg to varible to use elsewhere
 	return;
 }
 ```
-Now lets run and watch our turtle spin. We will start turtlesim and our controller and publish a message to it once using the -1 option. Hint: after typing "rostopic pub /turtle1/PositionCommand geometry_msgs/Pose2D" you can double tap Tab to have it make an arguments outline for you as seen below. 
+Now lets run and watch our turtle spin. We will start turtlesim and our controller and publish a message to it once using the -1 option (publish once). Hint: after typing "rostopic pub /turtle1/PositionCommand geometry_msgs/Pose2D" you can double tap Tab to have it make an arguments outline for you as seen below. 
 
 ```bash
 $ roscore
@@ -385,7 +377,7 @@ You should now see the turtle spin by 1 more radian a second every 2 seconds (0.
 <a name="CalculatingError"/>
 
 ### Calculating Error
-In order to have any controls system we must know error. We will need to calculate error for every degree of freedom (DOF) we wish to control. The turtle can rotate and move forward, so we will need to calculate a angular and linear error respectfully. The C functions to do this mathematically are shown below. Note: in order to use these functions we will have to include the C math header. 
+In order to have any controls system we must know error. We will need to calculate error for every degree of freedom (DOF) we wish to control. The turtle can rotate and move forward, so we will need to calculate an angular and linear error respectfully. The C functions to do this mathematically are shown below. Note: in order to use these functions we will have to include the C math header. 
 ```cpp
 #include <math.h>
 
