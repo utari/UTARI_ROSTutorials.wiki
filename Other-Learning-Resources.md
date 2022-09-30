@@ -21,6 +21,8 @@ https://cse.sc.edu/~jokane/agitr/
 ### Clearpath How to ROS  
 https://www.clearpathrobotics.com/2014/01/how-to-guide-ros-101/
 ### Clearpath ROS Tutorials  
-https://www.clearpathrobotics.com/assets/guides/ros/
+https://www.clearpathrobotics.com/assets/guides/ros/  
+### HUSARION Tutorials  
+https://husarion.com/tutorials/ros-tutorials/1-ros-introduction/  
 ### ROS Tips and Tricks
 https://alecive.github.io/blog/2016/02/08/ROS-concepts/
